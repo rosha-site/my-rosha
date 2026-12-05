@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6ff">
+<meta name="description" content="روشا | ابزارهای ساده و کاربردی برای دانش‌آموزان: محاسبه معدل، تایمر مطالعه، چک‌لیست، آزمون آنلاین و بیشتر">
+<title>روشا | ابزارهای دانش‌آموزی</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b7cf0'/><path d='M25 35 Q25 30 30 30 L48 30 Q50 30 50 32 L50 75 Q50 73 48 73 L30 73 Q25 73 25 68 Z' fill='white'/><path d='M75 35 Q75 30 70 30 L52 30 Q50 30 50 32 L50 75 Q50 73 52 73 L70 73 Q75 73 75 68 Z' fill='%23e0e4ff'/><circle cx='50' cy='20' r='5' fill='%23ffd54f'/></svg>">
+<style>
+:root{--ink:#1f2340;--muted:#7a7f9a;--bg:#f5f6fc;--card:#fff;--line:#e9ebf5;--blue:#5b7cf0;--purple:#8b6be0;--green:#2fa98a;--orange:#ef9f45;--red:#e05c6e;--shadow:0 10px 30px rgba(60,70,130,.08);--r:20px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0%,#ecebff 0,transparent 30%),radial-gradient(circle at 95% 10%,#e6f6ff 0,transparent 28%),var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.75}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 20px; flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.logo{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px #7b6fe04d;}
+.datetime-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:bold;color:var(--muted);box-shadow:0 2px 5px rgba(0,0,0,0.02);margin-left:auto; margin-right:12px;}
+.datetime-box span{display:flex; align-items:center; gap:3px;}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700;color:var(--ink)}
+.hero{background:linear-gradient(120deg,#5b7cf0,#8b6be0);color:#fff;border-radius:26px;padding:30px 26px;position:relative;overflow:hidden;box-shadow:0 16px 34px #6a6fd633;margin-bottom:22px}
+.hero:after{content:"✦";position:absolute;left:20px;top:-40px;font-size:140px;color:#ffffff1f}
+.hero h1{font-size:clamp(23px,5vw,32px);margin:0 0 8px;position:relative}
+.hero p{margin:0;max-width:560px;color:#f1f0ff;position:relative}
+.hero button{margin-top:18px;background:#ffffff22;border:1px solid #ffffff44;color:#fff;padding:9px 16px;border-radius:12px;font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:end;margin:0 2px 12px}
+.head h2{margin:0;font-size:19px}
+.head span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;text-align:right;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink);min-height:150px}
+.tool:hover{transform:translateY(-3px)}
+.tool .ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;margin-bottom:12px}
+.tool b{font-size:14px}
+.tool small{color:var(--muted);font-size:12px;margin-top:2px}
+.ic-blue{background:#eef2ff}.ic-green{background:#e6f7f1}.ic-violet{background:#f0ebff}.ic-amber{background:#fff3e4}.ic-pink{background:#ffeef5}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.mini-tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);color:var(--ink);transition:.18s;text-align:right}
+.mini-tool:hover{transform:translateY(-2px)}
+.mini-tool .m-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.mini-tool b{font-size:13px;display:block}
+.mini-tool small{font-size:11px;color:var(--muted)}
+.note{margin:20px 0;background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:16px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#9297ae;font-size:11px;padding:26px 0 10px}
+.view{display:none}.view.active{display:block}
+.back{color:var(--blue);background:transparent;font-weight:800;padding:8px 0;margin-bottom:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.title{margin:0 0 4px;font-size:23px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:#5f6685;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e3e6f2;border-radius:12px;padding:11px 12px;background:#fbfcff;color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8d9bf0;box-shadow:0 0 0 3px #8d9bf024}
+.btn{background:linear-gradient(120deg,var(--blue),var(--purple));color:#fff;border-radius:12px;padding:11px 16px;font-weight:800}
+.btn.sec{background:#eef1ff;color:#5568c9}
+.btn.del{background:#fff0f2;color:var(--red);padding:8px 11px;border-radius:10px}
+.btnrow{display:flex;gap:6px}
+.tblwrap{overflow:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:340px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #f1f2f8;font-size:13px}
+th{color:var(--muted);font-size:11px}
+.result{margin-top:16px;border-radius:16px;background:linear-gradient(120deg,#e9f8f2,#eef2ff);padding:18px;text-align:center}
+.result strong{display:block;font-size:34px;color:#2b8f75}
+.result span{font-size:12px;color:var(--muted)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f1f2f8}
+.item:last-child{border:0}
+.item b{font-size:13px}
+.item small{display:block;color:var(--muted);font-size:11px}
+.empty{color:var(--muted);text-align:center;padding:22px 6px;font-size:13px}
+.badge{background:#efeeff;color:#7057c7;border-radius:99px;padding:3px 9px;font-size:11px;margin-inline-start:6px}
+.flashcard-container{display:flex;flex-direction:column;align-items:center;margin-top:15px}
+.flashcard{width:100%;max-width:400px;height:220px;background:#fff;border:2px solid var(--blue);border-radius:20px;box-shadow:0 8px 20px rgba(91,124,240,0.15);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;padding:20px;text-align:center;transition:transform 0.3s;position:relative}
+.flashcard:active{transform:scale(0.98)}
+.flashcard .q-text{font-size:20px;font-weight:bold;color:var(--ink)}
+.flashcard .a-text{font-size:18px;color:var(--green);font-weight:bold;margin-top:10px;display:none;border-top:1px dashed #ccc;padding-top:10px;width:100%}
+.flashcard.flipped .a-text{display:block}
+.flashcard .hint{font-size:12px;color:var(--muted);position:absolute;bottom:10px}
+.flashcard-controls{display:flex;gap:10px;margin-top:20px;width:100%;max-width:400px;justify-content:center}
+.fc-btn{padding:10px 20px;border-radius:10px;font-weight:bold;flex:1;display:flex;align-items:center;justify-content:center;gap:5px}
+.calc-display{background:#1f2340;color:#fff;font-size:28px;text-align:left;padding:15px;border-radius:12px;margin-bottom:15px;font-family:monospace;direction:ltr;min-height:60px;overflow:hidden}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-btn{padding:15px 0;font-size:18px;font-weight:bold;border-radius:10px;background:#f0f2fa;color:var(--ink);transition:.1s}
+.calc-btn:active{background:#e0e4f5}
+.calc-btn.op{background:#eef2ff;color:var(--blue)}
+.calc-btn.eq{background:var(--blue);color:#fff}
+.calc-btn.clr{background:#ffebeb;color:var(--red)}
+.motivation-box{background:linear-gradient(120deg, #e9f8f2, #eef2ff);border-radius:16px;padding:20px;text-align:center;margin-bottom:20px;border:1px dashed var(--blue);}
+.motivation-box h3{margin:0 0 8px 0;font-size:16px;color:var(--blue);}
+.motivation-box p{margin:0;font-size:14px;color:var(--ink);}
+.timer-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,0.03);}
+.timer-display{font-size:54px;font-weight:bold;color:var(--blue);margin:15px 0;font-family:monospace;direction:ltr;}
+.timer-controls{display:flex;gap:10px;justify-content:center;margin-top:15px; flex-wrap:wrap;}
+.timer-controls .btn{padding:10px 20px;flex:1;max-width:140px;font-size:14px;}
+.timer-presets{display:flex;gap:8px;justify-content:center;margin-bottom:10px; flex-wrap:wrap;}
+.timer-presets button{background:#f0f2fa;border:1px solid #e3e6f2;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:bold;cursor:pointer;}
+.timer-presets button.active{background:var(--blue);color:#fff;border-color:var(--blue);}
+.notebook-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px;}
+.notebook-section h3{margin-top:0;font-size:18px;color:var(--ink); border-bottom: 2px solid var(--blue); padding-bottom:8px; display:inline-block;}
+.log-item{display:flex;justify-content:space-between;align-items:center;padding:15px 10px;background:#fbfcff;border:1px solid #eef2ff;border-radius:10px;margin-bottom:10px; border-bottom:1px solid #eef2ff;}
+.log-item:last-child{margin-bottom:0;}
+.log-item .log-info b{font-size:14px; color:var(--ink);}
+.log-item .log-info small{display:block;color:var(--muted);font-size:12px; margin-top:4px;}
+.log-time-badge{background:#e6f7f1; color:var(--green); font-weight:bold; padding:4px 10px; border-radius:8px; font-size:12px; margin-left:10px;}
+.task-item{display:flex; align-items:center; gap:10px; padding:12px; background:#fbfcff; border:1px solid #eef2ff; border-radius:12px; margin-bottom:10px; transition:0.2s;}
+.task-item.done{opacity:0.6; text-decoration:line-through; background:#f0f2fa;}
+.task-item input[type="checkbox"]{width:20px; height:20px; cursor:pointer; accent-color:var(--green);}
+.task-item label{flex:1; cursor:pointer; font-size:14px; font-weight:bold;}
+.task-item .del-task{background:#ffebeb; color:var(--red); border:none; width:30px; height:30px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.chart-container { width:100%; max-width: 100%; overflow-x: auto; margin-top: 20px; padding: 10px; background: #fbfcff; border-radius: 12px; border: 1px solid var(--line); }
+.chart-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 150px; gap: 5px; padding-bottom: 10px; border-bottom: 2px solid #ccc; }
+.chart-bar { flex: 1; background: linear-gradient(to top, var(--blue), var(--purple)); border-radius: 5px 5px 0 0; min-width: 20px; transition: height 0.5s ease; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; color: white; font-size: 10px; position: relative; }
+.chart-label { text-align: center; font-size: 11px; margin-top: 5px; color: var(--muted); }
+.note-item { background: #fbfcff; border: 1px solid #eef2ff; border-radius: 12px; padding: 15px; margin-bottom: 10px; }
+.note-item .note-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.note-item .note-title { font-size: 14px; font-weight: bold; }
+.note-item .note-date { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.note-item .note-text { font-size: 13px; margin: 10px 0 0 0; white-space: pre-wrap; }
+.feedback-section { margin-top: 40px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.feedback-section h3 { margin-top: 0; font-size: 18px; text-align: center; color: var(--blue); }
+.feedback-section p { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 15px; }
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.form{grid-template-columns:1fr}.tool{min-height:140px;padding:15px}.hero{padding:24px 20px}.panel{padding:16px}.mini-grid{grid-template-columns:repeat(2,1fr)}.timer-display{font-size:46px}.timer-controls .btn{max-width:100%}.datetime-box{display:none;}.top{justify-content:center; text-align:center;}.chart-bars { height: 120px; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 100 100" style="width:100%; height:100%; border-radius:14px; box-shadow:0 6px 16px rgba(91,124,240,0.3);">
+        <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5b7cf0"/><stop offset="100%" stop-color="#8b6be0"/></linearGradient></defs>
+        <rect width="100" height="100" rx="22" fill="url(#grad)"/>
+        <path d="M25 35 Q25 30 30 30 L48 30 Q50 30 50 32 L50 75 Q50 73 48 73 L30 73 Q25 73 25 68 Z" fill="white"/>
+        <path d="M75 35 Q75 30 70 30 L52 30 Q50 30 50 32 L50 75 Q50 73 52 73 L70 73 Q75 73 75 68 Z" fill="#e0e4ff"/>
+        <circle cx="50" cy="20" r="5" fill="#ffd54f"/>
+      </svg>
+    </div>
+    <span id="brand">روشا</span>
+  </div>
+  <div class="datetime-box">
+    <span id="liveDate">در حال بارگذاری...</span>
+    <span>|</span>
+    <span id="liveTime">--:--</span>
+  </div>
+  <button class="pill" id="langBtn" onclick="changeLang()">EN</button>
+</header>
+
+<main id="home" class="view active">
+  <section class="hero">
+    <h1 id="heroTitle">سلام! آماده‌ی یادگیری هستی؟</h1>
+    <p id="heroDesc">ابزارهای ساده و کاربردی برای دانش‌آموزها؛ معدل، تمرکز و مطالعه، چک‌لیست و آزمون آنلاین — همه یک‌جا.</p>
+    <button onclick="openTool('grade')" id="heroBtn">شروع کنیم ←</button>
+  </section>
+  
+  <div class="head"><h2 id="toolsTitle">ابزارهای اصلی</h2><span id="toolsSub">برای یک برنامه‌ی بهتر</span></div>
+  <section class="grid">
+    <button class="tool" onclick="openTool('grade')"><span class="ico ic-blue">🧮</span><b id="t1">محاسبه معدل</b><small id="t1s">نمره‌هایت را وارد کن</small></button>
+    <button class="tool" onclick="openTool('planner')"><span class="ico ic-green">⏱️</span><b id="t2">تمرکز و مطالعه</b><small id="t2s">تایمر و دفترچه امروز</small></button>
+    <button class="tool" onclick="openTool('checklist')"><span class="ico ic-pink">📝</span><b id="t5">چک‌لیست روزانه</b><small id="t5s">کارهای امروزت</small></button>
+    <button class="tool" onclick="openTool('exams')"><span class="ico ic-amber">⏳</span><b id="t4">مرکز آزمون‌ها</b><small id="t4s">امتحان، آزمون و نمره</small></button>
+  </section>
+
+  <div class="head" style="margin-top:20px"><h2 id="miniToolsTitle">ابزارهای بیشتر</h2></div>
+  <section class="mini-grid">
+    <button class="mini-tool" onclick="openTool('flashcard')">
+      <span class="m-ico ic-blue">🃏</span>
+      <div><b id="m1">کارت‌های مرور</b><small id="m1s">حفظ کردن لغات</small></div>
+    </button>
+    <button class="mini-tool" onclick="openTool('timetable')">
+      <span class="m-ico ic-violet">📚</span>
+      <div><b id="t3">برنامه کلاسی</b><small id="t3s">برنامه هفتگی</small></div>
+    </button>
+    <button class="mini-tool" onclick="openTool('calculator')">
+      <span class="m-ico ic-green">🔢</span>
+      <div><b id="m2">ماشین‌حساب</b><small id="m2s">محاسبات ساده</small></div>
+    </button>
+    <button class="mini-tool" onclick="openTool('notebook')">
+      <span class="m-ico ic-amber">📒</span>
+      <div><b id="m3">دفترچه یادداشت</b><small id="m3s">نکات و یادداشت‌ها</small></div>
+    </button>
+  </section>
+
+  <div class="feedback-section">
+    <h3 id="fbTitle">📬 ارتباط با ما</h3>
+    <p id="fbDesc">نظر، انتقاد یا پیشنهادی داری؟ برامون بنویس تا روشا رو بهتر کنیم!</p>
+    <div class="field">
+      <input id="fbName" placeholder="نام شما (اختیاری)" style="margin-bottom:8px;">
+      <textarea id="fbText" rows="3" placeholder="پیام شما..."></textarea>
+    </div>
+    <button class="btn" onclick="sendFeedback()" id="fbBtn">ارسال پیام</button>
+  </div>
+
+  <div class="note" id="note">✨ نیازی به ثبت‌نام نیست؛ اطلاعات روی همین دستگاه ذخیره می‌شود.</div>
+</main>
+
+<section id="grade" class="view">
+  <button class="back" onclick="showHome()">← <span id="back1">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="gTitle">محاسبه معدل</h2>
+    <p class="sub" id="gSub">درس‌ها و نمره‌هایت را اضافه کن؛ هر زمان می‌توانی حذفشان کنی.</p>
+    <div class="form">
+      <div class="field"><label id="gL1">نام درس</label><input id="subject" placeholder="مثلاً فارسی"></div>
+      <div class="field"><label id="gL2">نمره (۰ تا ۲۰)</label><input id="gradeValue" type="number" min="0" max="20" step=".25" placeholder="مثلاً ۱۸"></div>
+      <div class="field"><label id="gL3">ضریب (اختیاری)</label><input id="weight" type="number" min=".1" step=".1" placeholder="پیش‌فرض: ۱"></div>
+    </div>
+    <button class="btn" onclick="addGrade()" id="gAdd">＋ افزودن درس</button>
+    <div class="tblwrap">
+      <table><thead><tr><th id="gH1">درس</th><th id="gH2">نمره</th><th id="gH3">ضریب</th><th></th></tr></thead><tbody id="gradesRows"></tbody></table>
+    </div>
+    <div id="gradeEmpty" class="empty">هنوز درسی اضافه نکرده‌ای.</div>
+    <div class="result"><span id="gAvgLabel">معدل وزنی فعلی</span><strong id="average">—</strong><span id="gradeCount"></span></div>
+    <div class="head" style="margin-top:30px"><h3 id="chartTitle" style="font-size:16px;">📊 نمودار پیشرفت معدل</h3></div>
+    <div class="chart-container"><div class="chart-bars" id="gradeChart"></div></div>
+  </div>
+</section>
+
+<section id="checklist" class="view">
+  <button class="back" onclick="showHome()">← <span id="back7">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="chkTitle">چک‌لیست روزانه</h2>
+    <p class="sub" id="chkSub">کارهای امروزت رو بنویس و وقتی انجام دادی تیک بزن.</p>
+    <div class="field"><label id="chkLbl">کار جدید</label><input id="chkInput" placeholder="مثلاً: خوندن فصل ۳ ریاضی" onkeypress="if(event.key==='Enter') addTask()"></div>
+    <button class="btn" onclick="addTask()" id="chkAdd">＋ افزودن به لیست</button>
+    <div id="taskList" style="margin-top:20px;"></div>
+  </div>
+</section>
+
+<section id="planner" class="view">
+  <button class="back" onclick="showHome()">← <span id="back2">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="pTitle">تمرکز و مطالعه</h2>
+    <p class="sub" id="pSub">تایمر رو روشن کن، تمرکز کن و بعد ثبت کن.</p>
+    <div class="motivation-box"><h3 id="motTitle">✨ پیام انگیزشی</h3><p id="motText">امروز روز خوبیه برای شروع! فقط ۳۰ دقیقه تمرکز کن.</p></div>
+    <div class="timer-section">
+      <div class="timer-presets" id="presetContainer">
+        <button onclick="setTimer(15)" id="pre15">۱۵ دقیقه</button>
+        <button onclick="setTimer(25)" id="pre25">۲۵ دقیقه</button>
+        <button onclick="setTimer(30)" id="pre30" class="active">۳۰ دقیقه</button>
+        <button onclick="setTimer(45)" id="pre45">۴۵ دقیقه</button>
+      </div>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <div class="timer-controls">
+        <button class="btn sec" onclick="startTimer()" id="btnStart">شروع</button>
+        <button class="btn del" onclick="stopTimer()" id="btnStop" style="display:none">توقف</button>
+        <button class="btn sec" onclick="resetTimer()" id="btnReset" style="display:none">بازنشانی</button>
+      </div>
+    </div>
+    <div style="background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+      <h3 id="smartPlanTitle" style="margin-top:0; font-size:16px;">🤖 برنامه‌ریز هوشمند</h3>
+      <p id="smartPlanDesc" style="font-size:12px; color:var(--muted); margin-bottom:10px;">چند ساعت وقت داری؟ بذار برات برنامه بچینم.</p>
+      <div style="display:flex; gap:10px;">
+        <input type="number" id="availableHours" min="1" max="12" placeholder="مثلاً 3" style="flex:1; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        <button class="btn" onclick="generateSmartPlan()" id="btnSmartPlan" style="width:auto;">برنامه بچین</button>
+      </div>
+      <div id="smartPlanResult" style="margin-top:15px; display:none; background:#eef2ff; padding:15px; border-radius:10px;"></div>
+    </div>
+    <div class="notebook-section">
+      <h3 id="nbTitle">دفترچه امروز</h3>
+      <div class="field"><label id="pL2">چه درسی خوندی و چقدر؟</label><input id="planSubject" placeholder="مثلاً ریاضی، ۳۰ دقیقه"></div>
+      <button class="btn" onclick="logStudy()" id="pAdd">＋ ثبت در دفترچه</button>
+      <div id="plansList" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</section>
+
+<section id="timetable" class="view">
+  <button class="back" onclick="showHome()">← <span id="back3">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="cTitle">برنامه کلاسی</h2>
+    <p class="sub" id="cSub">کلاس‌هایت را بر اساس روز و زنگ ثبت کن.</p>
+    <div class="form">
+      <div class="field"><label id="cL1">روز هفته</label>
+        <select id="classDay"><option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option><option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنجشنبه</option><option value="6">جمعه</option></select>
+      </div>
+      <div class="field"><label id="cL2">نام درس</label><input id="classSubject" placeholder="مثلاً ریاضی"></div>
+      <div class="field"><label id="cL3">زنگ (۱ تا ۵)</label>
+        <select id="classBell"><option value="1">زنگ اول</option><option value="2">زنگ دوم</option><option value="3">زنگ سوم</option><option value="4">زنگ چهارم</option><option value="5">زنگ پنجم</option></select>
+      </div>
+    </div>
+    <button class="btn" onclick="addClass()" id="cAdd">＋ ثبت کلاس</button>
+    <div class="head" style="margin-top:20px"><h2 id="cListTitle">کلاس‌های ثبت‌شده</h2></div>
+    <div id="classesList"></div>
+  </div>
+</section>
+
+<section id="exams" class="view">
+  <button class="back" onclick="showHome()">← <span id="back4">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="eTitle">مرکز آزمون‌ها</h2>
+    <p class="sub" id="eSub">تاریخ امتحان‌های مدرسه رو ببین، یا یه آزمون آنلاین برای خودت بساز و بده.</p>
+    <div class="head" style="margin-top:20px"><h3 id="eListTitle1" style="font-size:16px;">📅 تاریخ امتحان‌های مدرسه</h3></div>
+    <div class="form" style="margin-top:10px;">
+      <div class="field"><label id="eL1">نام درس</label><input id="examSubject" placeholder="مثلاً علوم"></div>
+      <div class="field"><label id="eL2">تاریخ امتحان</label><input id="examDate" type="date"></div>
+    </div>
+    <button class="btn sec" onclick="addExam()" id="eAdd" style="margin-bottom:15px;">＋ افزودن به لیست</button>
+    <div id="examsList" style="margin-bottom:30px;"></div>
+    <hr style="border:0; border-top:1px dashed #ccc; margin:25px 0;">
+    <div class="head" style="margin-bottom:10px;"><h3 id="eListTitle2" style="font-size:16px;">🎯 آزمون‌های من</h3></div>
+    <div id="quiz-main-area">
+      <div id="quizzesList" style="margin-bottom:20px;"></div>
+      <button class="btn" onclick="showQuizBuilder()" id="btnShowBuilder">＋ ساخت آزمون جدید</button>
+    </div>
+    <div id="quiz-builder-area" style="display:none; background:#fbfcff; padding:15px; border-radius:15px; border:1px solid #eef2ff;">
+      <h4 id="builderTitle" style="margin-top:0;">ساخت آزمون جدید</h4>
+      <div class="field"><label id="qBTitleLbl">عنوان آزمون</label><input id="quizTitleInput" placeholder="مثلاً آزمون ریاضی فصل ۱"></div>
+      <div id="questionsContainer"></div>
+      <div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+        <button class="btn sec" onclick="addQuestionToBuilder('mcq')" id="btnAddMcq">＋ سوال چهارگزینه‌ای</button>
+        <button class="btn sec" onclick="addQuestionToBuilder('desc')" id="btnAddDesc">＋ سوال تشریحی</button>
+      </div>
+      <div style="margin-top:20px; border-top:1px solid #ddd; padding-top:15px;">
+        <button class="btn" onclick="saveQuiz()" id="btnSaveQuiz">💾 ذخیره آزمون</button>
+        <button class="btn del" onclick="cancelQuizBuilder()" id="btnCancelQuiz" style="margin-top:5px;">انصراف</button>
+      </div>
+    </div>
+    <div id="quiz-taking-area" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#eef2ff; padding:10px; border-radius:10px; margin-bottom:15px;">
+        <span id="quizTimerDisplay" style="font-weight:bold; color:var(--blue); font-family:monospace; font-size:18px;">00:00</span>
+        <span id="quizProgressDisplay" style="font-size:13px; color:var(--muted);">1 از 1</span>
+      </div>
+      <div id="quizQuestionContainer"></div>
+      <div id="quizButtonsContainer" style="margin-top:20px;">
+        <button class="btn" onclick="submitAnswerAndNext()" id="btnNextQuestion">سوال بعدی ←</button>
+      </div>
+    </div>
+    <div id="quiz-result-area" style="display:none; text-align:center;">
+      <h3 style="color:var(--green);">🎉 آزمون تمام شد!</h3>
+      <div style="font-size:40px; font-weight:bold; color:var(--blue); margin:15px 0;" id="finalScore">0</div>
+      <p id="resultMessage">نتیجه شما</p>
+      <div id="resultDetails" style="text-align:right; margin-top:20px; background:#fbfcff; padding:15px; border-radius:10px;"></div>
+      <button class="btn" onclick="closeQuizResult()" style="margin-top:20px;">بازگشت به مرکز آزمون</button>
+    </div>
+  </div>
+</section>
+
+<section id="flashcard" class="view">
+  <button class="back" onclick="showHome()">← <span id="back5">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="fTitle">کارت‌های مرور</h2>
+    <p class="sub" id="fSub">سوال و جواب رو وارد کن. بعد با دکمه «شروع مرور» تمرین کن.</p>
+    <div id="fc-review-area" style="display:none;">
+      <div class="flashcard-container">
+        <div class="flashcard" id="fc-card" onclick="flipCard()">
+          <div class="q-text" id="fc-q">سوال</div>
+          <div class="a-text" id="fc-a">جواب</div>
+          <div class="hint">برای دیدن جواب کلیک کن</div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="btn sec fc-btn" onclick="prevCard()" id="fc-prev">← قبلی</button>
+          <button class="btn fc-btn" onclick="nextCard()" id="fc-next">بعدی →</button>
+        </div>
+        <div style="margin-top:15px; font-size:14px; color:var(--muted)" id="fc-counter">1 از 1</div>
+        <button class="btn sec" onclick="stopReview()" style="margin-top:15px; width:100%" id="fc-stop">پایان مرور</button>
+      </div>
+    </div>
+    <div id="fc-add-area">
+      <div class="field"><label id="fcL1">سوال یا کلمه</label><input id="fcQ" placeholder="مثلاً: پایتخت ایران؟"></div>
+      <div class="field"><label id="fcL2">جواب یا معنی</label><input id="fcA" placeholder="مثلاً: تهران"></div>
+      <button class="btn" onclick="addFlashcard()" id="fcAddBtn">＋ افزودن کارت</button>
+      <div class="head" style="margin-top:20px"><h2 id="fcListTitle">کارت‌های من</h2></div>
+      <div id="fcList"></div>
+      <button class="btn" onclick="startReview()" id="fcStartBtn" style="margin-top:20px; display:none;">شروع مرور</button>
+    </div>
+  </div>
+</section>
+
+<section id="calculator" class="view">
+  <button class="back" onclick="showHome()">← <span id="back6">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="calcTitle">ماشین‌حساب</h2>
+    <p class="sub" id="calcSub">محاسبات ساده‌ی ریاضی</p>
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="calc-grid">
+      <button class="calc-btn clr" onclick="calcClear()">C</button>
+      <button class="calc-btn clr" onclick="calcBackspace()">⌫</button>
+      <button class="calc-btn op" onclick="calcInput('/')">÷</button>
+      <button class="calc-btn op" onclick="calcInput('*')">×</button>
+      <button class="calc-btn" onclick="calcInput('7')">7</button>
+      <button class="calc-btn" onclick="calcInput('8')">8</button>
+      <button class="calc-btn" onclick="calcInput('9')">9</button>
+      <button class="calc-btn op" onclick="calcInput('-')">−</button>
+      <button class="calc-btn" onclick="calcInput('4')">4</button>
+      <button class="calc-btn" onclick="calcInput('5')">5</button>
+      <button class="calc-btn" onclick="calcInput('6')">6</button>
+      <button class="calc-btn op" onclick="calcInput('+')">+</button>
+      <button class="calc-btn" onclick="calcInput('1')">1</button>
+      <button class="calc-btn" onclick="calcInput('2')">2</button>
+      <button class="calc-btn" onclick="calcInput('3')">3</button>
+      <button class="calc-btn eq" onclick="calcEqual()" style="grid-row: span 2">=</button>
+      <button class="calc-btn" onclick="calcInput('0')" style="grid-column: span 2">0</button>
+      <button class="calc-btn" onclick="calcInput('.')">.</button>
+    </div>
+  </div>
+</section>
+
+<section id="notebook" class="view">
+  <button class="back" onclick="showHome()">← <span id="back8">بازگشت</span></button>
+  <div class="panel">
+    <h2 class="title" id="nbkTitle">دفترچه یادداشت درسی</h2>
+    <p class="sub" id="nbkSub">اینجا می‌تونی نکات، فرمول‌ها یا هر چیز مهمی رو ذخیره کنی.</p>
+    <div class="field"><label id="nbkLblSubject">موضوع یادداشت</label><input id="nbkSubject" placeholder="مثلاً: نکات فصل ۲ ریاضی"></div>
+    <div class="field"><label id="nbkLblText">متن یادداشت</label><textarea id="nbkText" rows="4" placeholder="متن یادداشتت رو اینجا بنویس..."></textarea></div>
+    <button class="btn" onclick="addNote()" id="nbkAdd">＋ ذخیره یادداشت</button>
+    <div class="head" style="margin-top:20px"><h3 id="nbkListTitle" style="font-size:16px;">یادداشت‌های من</h3></div>
+    <div id="notesList"></div>
+  </div>
+</section>
+
+<footer id="footer">روشا · ابزارهای دانش‌آموزی <br>نسخه ۱.۳.۰</footer>
+</div>
+
+<script>
+/* ---------- دیکشنری ---------- */
+const dict = {
+  fa: {
+    brand:'روشا', langBtn:'EN', footer:'روشا · ابزارهای دانش‌آموزی <br>نسخه ۱.۳.۰',
+    heroTitle:'سلام! آماده‌ی یادگیری هستی؟', heroDesc:'ابزارهای ساده و کاربردی برای دانش‌آموزها؛ معدل، تمرکز و مطالعه، چک‌لیست و آزمون آنلاین — همه یک‌جا.', heroBtn:'شروع کنیم ←',
+    toolsTitle:'ابزارهای اصلی', toolsSub:'برای یک برنامه‌ی بهتر', note:'✨ نیازی به ثبت‌نام نیست؛ اطلاعات روی همین دستگاه ذخیره می‌شود.',
+    miniToolsTitle:'ابزارهای بیشتر',
+    m1:'کارت‌های مرور', m1s:'حفظ کردن لغات', m2:'ماشین‌حساب', m2s:'محاسبات ساده', m3:'دفترچه یادداشت', m3s:'نکات و یادداشت‌ها',
+    t1:'محاسبه معدل', t1s:'نمره‌هایت را وارد کن', t2:'تمرکز و مطالعه', t2s:'تایمر و دفترچه امروز', t3:'برنامه کلاسی', t3s:'برنامه هفتگی', t4:'مرکز آزمون‌ها', t4s:'امتحان، آزمون و نمره', t5:'چک‌لیست روزانه', t5s:'کارهای امروزت',
+    back:'بازگشت',
+    gTitle:'محاسبه معدل', gSub:'درس‌ها و نمره‌هایت را اضافه کن؛ هر زمان می‌توانی حذفشان کنی.', gL1:'نام درس', gL2:'نمره (۰ تا ۲۰)', gL3:'ضریب (اختیاری)', gAdd:'＋ افزودن درس', gH1:'درس', gH2:'نمره', gH3:'ضریب', gAvgLabel:'معدل وزنی فعلی',
+    chkTitle:'چک‌لیست روزانه', chkSub:'کارهای امروزت رو بنویس و وقتی انجام دادی تیک بزن.', chkLbl:'کار جدید', chkAdd:'＋ افزودن به لیست', chkPh:'مثلاً: خوندن فصل ۳ ریاضی', noChk:'لیستت خالیه. یه کار اضافه کن!',
+    pTitle:'تمرکز و مطالعه', pSub:'تایمر رو روشن کن، تمرکز کن و بعد ثبت کن.', motTitle:'✨ پیام انگیزشی', motText:'امروز روز خوبیه برای شروع! فقط ۳۰ دقیقه تمرکز کن.', pre15:'۱۵ دقیقه', pre25:'۲۵ دقیقه', pre30:'۳۰ دقیقه', pre45:'۴۵ دقیقه', btnStart:'شروع', btnStop:'توقف', btnReset:'بازنشانی', nbTitle:'دفترچه امروز', pL2:'چه درسی خوندی و چقدر؟', pAdd:'＋ ثبت در دفترچه', noPlan:'هنوز چیزی ثبت نکردی. با تایمر شروع کن!',
+    cTitle:'برنامه کلاسی', cSub:'کلاس‌هایت را بر اساس روز و زنگ ثبت کن.', cL1:'روز هفته', cL2:'نام درس', cL3:'زنگ (۱ تا ۵)', cAdd:'＋ ثبت کلاس', cListTitle:'کلاس‌های ثبت‌شده',
+    eTitle:'مرکز آزمون‌ها', eSub:'تاریخ امتحان‌های مدرسه رو ببین، یا یه آزمون آنلاین برای خودت بساز و بده.', eL1:'نام درس', eL2:'تاریخ امتحان', eAdd:'＋ افزودن به لیست', eListTitle:'امتحان‌های پیش رو',
+    noGrade:'هنوز درسی اضافه نکرده‌ای.', noClass:'هنوز کلاسی ثبت نکرده‌ای.', noExam:'هنوز امتحانی ثبت نکرده‌ای.',
+    cnt: function(n){ return n.toLocaleString('fa-IR') + ' درس'; },
+    aGrade:'نام درس، نمره بین ۰ تا ۲۰ و ضریب معتبر وارد کن.', aClass:'نام درس و زنگ را انتخاب کن.', aExam:'نام درس و تاریخ امتحان را وارد کن.',
+    past:'گذشته', today:'امروز', days: function(d){ return d + ' روز مانده'; },
+    days7:['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],
+    bells:['زنگ اول','زنگ دوم','زنگ سوم','زنگ چهارم','زنگ پنجم'],
+    ph: {subject:'مثلاً فارسی', gradeValue:'مثلاً ۱۸', weight:'پیش‌فرض: ۱', classSubject:'مثلاً ریاضی', examSubject:'مثلاً علوم', examNote:'مثلاً درس‌های ۱ تا ۴'},
+    fTitle:'کارت‌های مرور', fSub:'سوال و جواب رو وارد کن. بعد با دکمه «شروع مرور» تمرین کن.', fcQ:'سوال یا کلمه', fcA:'جواب یا معنی', fcAddBtn:'＋ افزودن کارت', fcListTitle:'کارت‌های من', fcStart:'شروع مرور', fcStop:'پایان مرور', fcPrev:'← قبلی', fcNext:'بعدی →', fcHint:'برای دیدن جواب کلیک کن', noFc:'هنوز کارتی نساخته‌ای.', aFc:'سوال و جواب را وارد کن.', counter: function(i, n){ return (i+1) + ' از ' + n; },
+    calcTitle:'ماشین‌حساب', calcSub:'محاسبات ساده‌ی ریاضی', logTime:'دقیقه مطالعه', logToday:'امروز',
+    fbTitle:'📬 ارتباط با ما', fbDesc:'نظر، انتقاد یا پیشنهادی داری؟ برامون بنویس تا روشا رو بهتر کنیم!', fbName:'نام شما (اختیاری)', fbText:'پیام شما...', fbBtn:'ارسال پیام',
+    nbkTitle:'دفترچه یادداشت درسی', nbkSub:'اینجا می‌تونی نکات، فرمول‌ها یا هر چیز مهمی رو ذخیره کنی.', nbkLblSubject:'موضوع یادداشت', nbkLblText:'متن یادداشت', nbkAdd:'＋ ذخیره یادداشت', nbkListTitle:'یادداشت‌های من',
+    chartTitle:'📊 نمودار پیشرفت معدل',
+    smartPlanTitle:'🤖 برنامه‌ریز هوشمند', smartPlanDesc:'چند ساعت وقت داری؟ بذار برات برنامه بچینم.', btnSmartPlan:'برنامه بچین'
+  },
+  en: {
+    brand:'Rosha', langBtn:'FA', footer:'Rosha · Student tools <br>Version 1.3.0',
+    heroTitle:'Hi! Ready to learn?', heroDesc:'Simple, useful tools for students — grades, focus, checklist and online quizzes, all in one place.', heroBtn:"Let's start ←",
+    toolsTitle:'Main tools', toolsSub:'For a better plan', note:'✨ No sign-up needed; your data stays on this device.',
+    miniToolsTitle:'More tools',
+    m1:'Flashcards', m1s:'Memorize words', m2:'Calculator', m2s:'Quick simple math', m3:'Study Notebook', m3s:'Notes and tips',
+    t1:'Grade calculator', t1s:'Enter your grades', t2:'Focus & Study', t2s:'Timer and daily log', t3:'Class timetable', t3s:'Weekly schedule', t4:'Quiz Center', t4s:'Exams and quizzes', t5:'Daily Checklist', t5s:'Your tasks for today',
+    back:'Back',
+    gTitle:'Grade calculator', gSub:'Add your subjects and grades; remove them anytime.', gL1:'Subject', gL2:'Grade (0–20)', gL3:'Weight (optional)', gAdd:'＋ Add subject', gH1:'Subject', gH2:'Grade', gH3:'Weight', gAvgLabel:'Current weighted average',
+    chkTitle:'Daily Checklist', chkSub:'Write your tasks and check them off when done.', chkLbl:'New task', chkAdd:'＋ Add to list', chkPh:'e.g. Read Math chapter 3', noChk:'Your list is empty. Add a task!',
+    pTitle:'Focus & Study', pSub:'Start the timer, focus, and log it.', motTitle:'✨ Motivation', motText:"Today is a good day to start! Just 30 minutes of focus.", pre15:'15 min', pre25:'25 min', pre30:'30 min', pre45:'45 min', btnStart:'Start', btnStop:'Stop', btnReset:'Reset', nbTitle:"Today's Log", pL2:'What did you study and for how long?', pAdd:'＋ Log it', noPlan:'Nothing logged yet. Start with the timer!',
+    cTitle:'Class timetable', cSub:'Add your classes by weekday and period.', cL1:'Weekday', cL2:'Subject', cL3:'Period (1–5)', cAdd:'＋ Add class', cListTitle:'Saved classes',
+    eTitle:'Quiz Center', eSub:'Check your school exam dates, or build and take an online quiz.', eL1:'Subject', eL2:'Exam date', eAdd:'＋ Add to list', eListTitle:'Upcoming exams',
+    noGrade:'No subjects yet.', noClass:'No classes yet.', noExam:'No exams yet.',
+    cnt: function(n){ return n + ' subject' + (n===1?'':'s'); },
+    aGrade:'Enter a subject, a grade 0–20, and a valid weight.', aClass:'Select subject and period.', aExam:'Enter a subject and exam date.',
+    past:'past', today:'today', days: function(d){ return d + ' day' + (d===1?'':'s') + ' left'; },
+    days7:['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],
+    bells:['1st period','2nd period','3rd period','4th period','5th period'],
+    ph: {subject:'e.g. Persian', gradeValue:'e.g. 18', weight:'Default: 1', classSubject:'e.g. Math', examSubject:'e.g. Science', examNote:'e.g. Lessons 1–4'},
+    fTitle:'Flashcards', fSub:'Add a question and answer. Then click "Start review".', fcQ:'Question or word', fcA:'Answer or meaning', fcAddBtn:'＋ Add card', fcListTitle:'My cards', fcStart:'Start review', fcStop:'End review', fcPrev:'← Prev', fcNext:'Next →', fcHint:'Click to reveal answer', noFc:'No cards yet.', aFc:'Enter question and answer.', counter: function(i, n){ return (i+1) + ' of ' + n; },
+    calcTitle:'Calculator', calcSub:'Simple math calculations', logTime:'study minutes', logToday:'Today',
+    fbTitle:'📬 Contact Us', fbDesc:'Have feedback or a suggestion? Write to us to make Rosha better!', fbName:'Your name (optional)', fbText:'Your message...', fbBtn:'Send message',
+    nbkTitle:'Study Notebook', nbkSub:'Save notes, formulas, or anything important here.', nbkLblSubject:'Note subject', nbkLblText:'Note text', nbkAdd:'＋ Save note', nbkListTitle:'My notes',
+    chartTitle:'📊 Grade Progress Chart',
+    smartPlanTitle:'🤖 Smart Planner', smartPlanDesc:'How many hours do you have? Let me plan it for you.', btnSmartPlan:'Make plan'
+  }
+};
+
+let currentLang = 'fa';
+let gradesData = [];
+let logsData = []; 
+let classesData = [];
+let examsData = [];
+let flashcardsData = [];
+let tasksData = []; 
+let notesData = [];
+let currentCardIndex = 0;
+let isReviewing = false;
+
+let timerInterval = null;
+let currentTimerSeconds = 0; 
+let targetTimerSeconds = 30 * 60; 
+let isTimerRunning = false;
+
+let quizzesData = []; 
+let currentQuizBuilderQuestions = []; 
+let currentQuizTaking = null; 
+let currentQuestionIndex = 0;
+let currentQuizAnswers = []; 
+let quizTimerInterval = null;
+let quizTimeRemaining = 0;
+
+/* ---------- تاریخ و ساعت زنده ---------- */
+function updateDateTime() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('liveTime').innerText = timeStr;
+  const dateStr = now.toLocaleDateString('fa-IR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('liveDate').innerText = dateStr;
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+/* ---------- تغییر زبان ---------- */
+function changeLang() {
+  currentLang = currentLang === 'fa' ? 'en' : 'fa';
+  const t = dict[currentLang];
+  document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+
+  document.getElementById('brand').innerText = t.brand;
+  document.getElementById('langBtn').innerText = t.langBtn;
+  document.getElementById('heroTitle').innerText = t.heroTitle;
+  document.getElementById('heroDesc').innerText = t.heroDesc;
+  document.getElementById('heroBtn').innerText = t.heroBtn;
+  document.getElementById('toolsTitle').innerText = t.toolsTitle;
+  document.getElementById('toolsSub').innerText = t.toolsSub;
+  document.getElementById('note').innerText = t.note;
+  document.getElementById('miniToolsTitle').innerText = t.miniToolsTitle;
+  document.getElementById('m1').innerText = t.m1; document.getElementById('m1s').innerText = t.m1s;
+  document.getElementById('m2').innerText = t.m2; document.getElementById('m2s').innerText = t.m2s;
+  document.getElementById('m3').innerText = t.m3; document.getElementById('m3s').innerText = t.m3s;
+  document.getElementById('t1').innerText = t.t1; document.getElementById('t1s').innerText = t.t1s;
+  document.getElementById('t2').innerText = t.t2; document.getElementById('t2s').innerText = t.t2s;
+  document.getElementById('t3').innerText = t.t3; document.getElementById('t3s').innerText = t.t3s;
+  document.getElementById('t4').innerText = t.t4; document.getElementById('t4s').innerText = t.t4s;
+  document.getElementById('t5').innerText = t.t5; document.getElementById('t5s').innerText = t.t5s;
+  document.getElementById('back1').innerText = t.back;
+  document.getElementById('back2').innerText = t.back;
+  document.getElementById('back3').innerText = t.back;
+  document.getElementById('back4').innerText = t.back;
+  document.getElementById('back5').innerText = t.back;
+  document.getElementById('back6').innerText = t.back;
+  document.getElementById('back7').innerText = t.back;
+  document.getElementById('back8').innerText = t.back;
+
+  document.getElementById('fbTitle').innerText = t.fbTitle;
+  document.getElementById('fbDesc').innerText = t.fbDesc;
+  document.getElementById('fbName').placeholder = t.fbName;
+  document.getElementById('fbText').placeholder = t.fbText;
+  document.getElementById('fbBtn').innerText = t.fbBtn;
+
+  document.getElementById('gTitle').innerText = t.gTitle;
+  document.getElementById('gSub').innerText = t.gSub;
+  document.getElementById('gL1').innerText = t.gL1; document.getElementById('gL2').innerText = t.gL2; document.getElementById('gL3').innerText = t.gL3;
+  document.getElementById('gAdd').innerText = t.gAdd;
+  document.getElementById('gH1').innerText = t.gH1; document.getElementById('gH2').innerText = t.gH2; document.getElementById('gH3').innerText = t.gH3;
+  document.getElementById('gAvgLabel').innerText = t.gAvgLabel;
+  document.getElementById('subject').placeholder = t.ph.subject;
+  document.getElementById('gradeValue').placeholder = t.ph.gradeValue;
+  document.getElementById('weight').placeholder = t.ph.weight;
+  document.getElementById('gradeEmpty').innerText = t.noGrade;
+  document.getElementById('chartTitle').innerText = t.chartTitle;
+  renderGrades();
+  renderChart();
+
+  document.getElementById('chkTitle').innerText = t.chkTitle;
+  document.getElementById('chkSub').innerText = t.chkSub;
+  document.getElementById('chkLbl').innerText = t.chkLbl;
+  document.getElementById('chkAdd').innerText = t.chkAdd;
+  document.getElementById('chkInput').placeholder = t.chkPh;
+  renderTasks();
+
+  document.getElementById('pTitle').innerText = t.pTitle;
+  document.getElementById('pSub').innerText = t.pSub;
+  document.getElementById('motTitle').innerText = t.motTitle;
+  document.getElementById('motText').innerText = t.motText;
+  document.getElementById('pre15').innerText = t.pre15;
+  document.getElementById('pre25').innerText = t.pre25;
+  document.getElementById('pre30').innerText = t.pre30;
+  document.getElementById('pre45').innerText = t.pre45;
+  document.getElementById('btnStart').innerText = t.btnStart;
+  document.getElementById('btnStop').innerText = t.btnStop;
+  document.getElementById('btnReset').innerText = t.btnReset;
+  document.getElementById('nbTitle').innerText = t.nbTitle;
+  document.getElementById('pL2').innerText = t.pL2;
+  document.getElementById('pAdd').innerText = t.pAdd;
+  document.getElementById('smartPlanTitle').innerText = t.smartPlanTitle;
+  document.getElementById('smartPlanDesc').innerText = t.smartPlanDesc;
+  document.getElementById('btnSmartPlan').innerText = t.btnSmartPlan;
+  renderLogs();
+
+  document.getElementById('cTitle').innerText = t.cTitle;
+  document.getElementById('cSub').innerText = t.cSub;
+  document.getElementById('cL1').innerText = t.cL1; document.getElementById('cL2').innerText = t.cL2;
+  document.getElementById('cL3').innerText = t.cL3;
+  document.getElementById('cAdd').innerText = t.cAdd;
+  document.getElementById('cListTitle').innerText = t.cListTitle;
+  document.getElementById('classSubject').placeholder = t.ph.classSubject;
+  const opts = document.getElementById('classDay').options;
+  for (let i = 0; i < opts.length; i++) opts[i].innerText = t.days7[i];
+  const bellOpts = document.getElementById('classBell').options;
+  for (let i = 0; i < bellOpts.length; i++) bellOpts[i].innerText = t.bells[i];
+  renderClasses();
+
+  document.getElementById('eTitle').innerText = t.eTitle;
+  document.getElementById('eSub').innerText = t.eSub;
+  document.getElementById('eL1').innerText = t.eL1; document.getElementById('eL2').innerText = t.eL2;
+  document.getElementById('eAdd').innerText = t.eAdd;
+  document.getElementById('eListTitle1').innerText = '📅 ' + t.eListTitle;
+  document.getElementById('examSubject').placeholder = t.ph.examSubject;
+  renderExams();
+
+  document.getElementById('fTitle').innerText = t.fTitle;
+  document.getElementById('fSub').innerText = t.fSub;
+  document.getElementById('fcL1').innerText = t.fcQ;
+  document.getElementById('fcL2').innerText = t.fcA;
+  document.getElementById('fcQ').placeholder = t.ph.subject;
+  document.getElementById('fcA').placeholder = t.ph.gradeValue;
+  document.getElementById('fcAddBtn').innerText = t.fcAddBtn;
+  document.getElementById('fcListTitle').innerText = t.fcListTitle;
+  document.getElementById('fcStartBtn').innerText = t.fcStart;
+  document.getElementById('fcStop').innerText = t.fcStop;
+  document.getElementById('fc-prev').innerText = t.fcPrev;
+  document.getElementById('fc-next').innerText = t.fcNext;
+  document.querySelector('.flashcard .hint').innerText = t.fcHint;
+  renderFlashcards();
+
+  document.getElementById('calcTitle').innerText = t.calcTitle;
+  document.getElementById('calcSub').innerText = t.calcSub;
+
+  document.getElementById('nbkTitle').innerText = t.nbkTitle;
+  document.getElementById('nbkSub').innerText = t.nbkSub;
+  document.getElementById('nbkLblSubject').innerText = t.nbkLblSubject;
+  document.getElementById('nbkLblText').innerText = t.nbkLblText;
+  document.getElementById('nbkAdd').innerText = t.nbkAdd;
+  document.getElementById('nbkListTitle').innerText = t.nbkListTitle;
+  renderNotes();
+
+  document.getElementById('footer').innerHTML = t.footer;
+}
+
+/* ---------- ناوبری ---------- */
+function showHome() {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('home').classList.add('active');
+  window.scrollTo(0,0);
+}
+function openTool(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'flashcard') {
+    renderFlashcards();
+    if (flashcardsData.length === 0) {
+      document.getElementById('fc-add-area').style.display = 'block';
+      document.getElementById('fc-review-area').style.display = 'none';
+    } else if (!isReviewing) {
+      document.getElementById('fc-add-area').style.display = 'block';
+      document.getElementById('fc-review-area').style.display = 'none';
+    }
+  }
+  if (id === 'planner') renderLogs();
+  if (id === 'checklist') renderTasks();
+  if (id === 'notebook') renderNotes();
+  if (id === 'exams') {
+    renderExams();
+    renderQuizzes();
+    document.getElementById('quiz-main-area').style.display = 'block';
+    document.getElementById('quiz-builder-area').style.display = 'none';
+    document.getElementById('quiz-taking-area').style.display = 'none';
+    document.getElementById('quiz-result-area').style.display = 'none';
+  }
+  if (id === 'grade') renderChart();
+}
+
+/* ---------- ارتباط با ما ---------- */
+function sendFeedback() {
+  const name = document.getElementById('fbName').value.trim();
+  const text = document.getElementById('fbText').value.trim();
+  if (!text) { alert('لطفاً متن پیام را وارد کنید.'); return; }
+  const email = "your-email@example.com";
+  const subject = encodeURIComponent("پیام از سایت روشا");
+  const body = encodeURIComponent(`نام: ${name || 'ناشناس'}\n\nپیام:\n${text}`);
+  window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  document.getElementById('fbText').value = '';
+  document.getElementById('fbName').value = '';
+}
+
+/* ---------- منطق معدل ---------- */
+function addGrade() {
+  const s = document.getElementById('subject').value.trim();
+  const gv = document.getElementById('gradeValue').value;
+  const wv = document.getElementById('weight').value;
+  if (!s || gv === '') { alert(currentLang === 'fa' ? 'نام درس و نمره را وارد کنید.' : 'Enter subject and grade.'); return; }
+  const g = Number(gv);
+  const w = wv === '' ? 1 : Number(wv);
+  gradesData.push({ s: s, g: g, w: w });
+  document.getElementById('subject').value = '';
+  document.getElementById('gradeValue').value = '';
+  document.getElementById('weight').value = '';
+  renderGrades();
+  renderChart();
+}
+function removeGrade(index) { gradesData.splice(index, 1); renderGrades(); renderChart(); }
+function renderGrades() {
+  const tbody = document.getElementById('gradesRows');
+  tbody.innerHTML = '';
+  let totalW = 0, totalSum = 0;
+  gradesData.forEach((item, i) => {
+    totalW += item.w; totalSum += item.g * item.w;
+    tbody.innerHTML += `<tr><td>${item.s}</td><td>${item.g}</td><td>${item.w}</td><td><button class="btn del" onclick="removeGrade(${i})">×</button></td></tr>`;
+  });
+  const emptyDiv = document.getElementById('gradeEmpty');
+  emptyDiv.style.display = gradesData.length > 0 ? 'none' : 'block';
+  emptyDiv.innerText = dict[currentLang].noGrade;
+  const avg = totalW > 0 ? (totalSum / totalW) : 0;
+  document.getElementById('average').innerText = gradesData.length > 0 ? avg.toFixed(2) : '—';
+  document.getElementById('gradeCount').innerText = dict[currentLang].cnt(gradesData.length);
+}
+
+/* ---------- نمودار پیشرفت ---------- */
+function renderChart() {
+  const chart = document.getElementById('gradeChart');
+  chart.innerHTML = '';
+  if (gradesData.length === 0) {
+    chart.innerHTML = `<div style="color:var(--muted); font-size:12px; width:100%; text-align:center; align-self:center;">هنوز درسی برای نمایش نیست</div>`;
+    return;
+  }
+  const maxGrade = 20;
+  gradesData.forEach(item => {
+    const h = (item.g / maxGrade) * 100;
+    chart.innerHTML += `
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%;">
+        <div class="chart-bar" style="height:${h}%; width:100%;"><span style="margin-bottom:5px;">${item.g}</span></div>
+        <div class="chart-label" style="width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.s}</div>
+      </div>
+    `;
+  });
+}
+
+/* ---------- برنامه‌ریز هوشمند ---------- */
+function generateSmartPlan() {
+  const hours = parseFloat(document.getElementById('availableHours').value);
+  if (!hours || hours <= 0 || hours > 12) {
+    alert(currentLang === 'fa' ? 'لطفاً عددی بین ۱ تا ۱۲ وارد کنید.' : 'Please enter a number between 1 and 12.');
+    return;
+  }
+  const totalMinutes = hours * 60;
+  const studyBlocks = Math.floor(totalMinutes / 45);
+  const breakTime = 15;
+  let planHtml = `<h4 style="margin-top:0; color:var(--blue);">برنامه پیشنهادی برای ${hours} ساعت:</h4><ul style="padding-right:20px; font-size:14px;">`;
+  if (studyBlocks === 0) { planHtml += `<li>یک جلسه مطالعه ۳۰ دقیقه‌ای</li>`; }
+  else {
+    for (let i = 0; i < studyBlocks; i++) {
+      planHtml += `<li>۴۵ دقیقه مطالعه (درس‌های سخت‌تر)</li>`;
+      if (i < studyBlocks - 1) { planHtml += `<li>${breakTime} دقیقه استراحت</li>`; }
+    }
+  }
+  planHtml += `</ul>`;
+  document.getElementById('smartPlanResult').innerHTML = planHtml;
+  document.getElementById('smartPlanResult').style.display = 'block';
+}
+
+/* ---------- چک‌لیست ---------- */
+function addTask() {
+  const txt = document.getElementById('chkInput').value.trim();
+  if (!txt) return;
+  tasksData.push({ text: txt, done: false });
+  document.getElementById('chkInput').value = '';
+  renderTasks();
+}
+function toggleTask(index) { tasksData[index].done = !tasksData[index].done; renderTasks(); }
+function removeTask(index) { tasksData.splice(index, 1); renderTasks(); }
+function renderTasks() {
+  const list = document.getElementById('taskList');
+  list.innerHTML = '';
+  if (tasksData.length === 0) { list.innerHTML = `<div class="empty">${dict[currentLang].noChk}</div>`; return; }
+  tasksData.forEach((item, i) => {
+    list.innerHTML += `<div class="task-item ${item.done ? 'done' : ''}"><input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTask(${i})"><label onclick="toggleTask(${i})">${item.text}</label><button class="del-task" onclick="removeTask(${i})">×</button></div>`;
+  });
+}
+
+/* ---------- دفترچه یادداشت ---------- */
+function addNote() {
+  const subject = document.getElementById('nbkSubject').value.trim();
+  const text = document.getElementById('nbkText').value.trim();
+  if (!subject || !text) { alert(currentLang === 'fa' ? 'موضوع و متن یادداشت را وارد کن.' : 'Enter subject and note text.'); return; }
+  const now = new Date();
+  const dateStr = now.toLocaleDateString(currentLang === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  const timeStr = now.toLocaleTimeString(currentLang === 'fa' ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+  notesData.push({ id: 'note_' + Date.now(), subject: subject, text: text, date: dateStr, time: timeStr });
+  document.getElementById('nbkSubject').value = '';
+  document.getElementById('nbkText').value = '';
+  renderNotes();
+}
+function removeNote(noteId) { notesData = notesData.filter(n => n.id !== noteId); renderNotes(); }
+function renderNotes() {
+  const list = document.getElementById('notesList');
+  list.innerHTML = '';
+  if (notesData.length === 0) { list.innerHTML = `<div class="empty">هنوز یادداشتی ذخیره نکرده‌ای.</div>`; return; }
+  notesData.slice().reverse().forEach(note => {
+    list.innerHTML += `
+      <div class="note-item">
+        <div class="note-header">
+          <div><div class="note-title">${note.subject}</div><small class="note-date">📅 ${note.date} · ⏰ ${note.time}</small></div>
+          <button class="btn del" onclick="removeNote('${note.id}')" style="padding:5px 10px;">×</button>
+        </div>
+        <p class="note-text">${note.text}</p>
+      </div>
+    `;
+  });
+}
+
+/* ---------- تایمر ---------- */
+function setTimer(minutes) {
+  if (isTimerRunning) return;
+  targetTimerSeconds = minutes * 60;
+  currentTimerSeconds = 0; 
+  updateTimerDisplay();
+  document.querySelectorAll('.timer-presets button').forEach(b => b.classList.remove('active'));
+  if(minutes === 15) document.getElementById('pre15').classList.add('active');
+  if(minutes === 25) document.getElementById('pre25').classList.add('active');
+  if(minutes === 30) document.getElementById('pre30').classList.add('active');
+  if(minutes === 45) document.getElementById('pre45').classList.add('active');
+}
+function startTimer() {
+  if (isTimerRunning) return;
+  isTimerRunning = true;
+  document.getElementById('btnStart').style.display = 'none';
+  document.getElementById('btnStop').style.display = 'block';
+  document.getElementById('btnReset').style.display = 'block';
+  timerInterval = setInterval(() => {
+    if (currentTimerSeconds < targetTimerSeconds) {
+      currentTimerSeconds++;
+      updateTimerDisplay();
+    } else {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      document.getElementById('btnStart').style.display = 'block';
+      document.getElementById('btnStop').style.display = 'none';
+      document.getElementById('btnReset').style.display = 'none';
+      alert(currentLang === 'fa' ? 'زمان مطالعه به پایان رسید! آفرین! حالا تو دفترچه ثبتش کن.' : 'Study time is up! Great job! Now log it.');
+      document.getElementById('planSubject').focus();
+    }
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  isTimerRunning = false;
+  document.getElementById('btnStart').style.display = 'block';
+  document.getElementById('btnStop').style.display = 'none';
+}
+function resetTimer() {
+  clearInterval(timerInterval);
+  isTimerRunning = false;
+  currentTimerSeconds = 0;
+  updateTimerDisplay();
+  document.getElementById('btnStart').style.display = 'block';
+  document.getElementById('btnStop').style.display = 'none';
+  document.getElementById('btnReset').style.display = 'none';
+}
+function updateTimerDisplay() {
+  const m = Math.floor(currentTimerSeconds / 60);
+  const s = currentTimerSeconds % 60;
+  document.getElementById('timerDisplay').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function logStudy() {
+  const sub = document.getElementById('planSubject').value.trim();
+  if (!sub) { alert(currentLang === 'fa' ? 'بنویس چی خوندی.' : 'Write what you studied.'); return; }
+  const minutes = Math.floor(currentTimerSeconds / 60);
+  const timeNow = new Date().toLocaleTimeString(currentLang === 'fa' ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+  logsData.push({ s: sub, time: timeNow, mins: minutes });
+  document.getElementById('planSubject').value = '';
+  resetTimer(); 
+  renderLogs();
+}
+function removeLog(index) { logsData.splice(index, 1); renderLogs(); }
+function renderLogs() {
+  const list = document.getElementById('plansList');
+  list.innerHTML = '';
+  if (logsData.length === 0) { list.innerHTML = `<div class="empty">${dict[currentLang].noPlan}</div>`; return; }
+  logsData.slice().reverse().forEach((item, i) => {
+    const realIndex = logsData.length - 1 - i;
+    const minsText = item.mins > 0 ? `<span class="log-time-badge">${item.mins} ${dict[currentLang].logTime}</span>` : '';
+    list.innerHTML += `<div class="item log-item"><div class="log-info"><b>${item.s} ${minsText}</b><small>${item.time} · ${dict[currentLang].logToday}</small></div><button class="btn del" onclick="removeLog(${realIndex})">×</button></div>`;
+  });
+}
+
+/* ---------- برنامه کلاسی ---------- */
+function addClass() {
+  const d = document.getElementById('classDay').value;
+  const s = document.getElementById('classSubject').value.trim();
+  const bell = document.getElementById('classBell').value;
+  if (!s) { alert(currentLang === 'fa' ? 'نام درس را وارد کنید.' : 'Enter subject.'); return; }
+  classesData.push({ d: Number(d), s: s, bell: Number(bell) });
+  document.getElementById('classSubject').value = '';
+  renderClasses();
+}
+function removeClass(index) { classesData.splice(index, 1); renderClasses(); }
+function renderClasses() {
+  const list = document.getElementById('classesList');
+  list.innerHTML = '';
+  if (classesData.length === 0) { list.innerHTML = `<div class="empty">${dict[currentLang].noClass}</div>`; return; }
+  classesData.sort((a,b) => a.d - b.d || a.bell - b.bell);
+  classesData.forEach((item, i) => {
+    const dayName = dict[currentLang].days7[item.d];
+    const bellName = dict[currentLang].bells[item.bell - 1];
+    list.innerHTML += `<div class="item"><div><b>${dayName} · ${item.s}</b><small>${bellName}</small></div><button class="btn del" onclick="removeClass(${i})">×</button></div>`;
+  });
+}
+
+/* ---------- امتحانات ---------- */
+function addExam() {
+  const s = document.getElementById('examSubject').value.trim();
+  const d = document.getElementById('examDate').value;
+  if (!s || !d) { alert(currentLang === 'fa' ? 'نام درس و تاریخ را وارد کنید.' : 'Enter subject and date.'); return; }
+  examsData.push({ s, d });
+  document.getElementById('examSubject').value = '';
+  document.getElementById('examDate').value = '';
+  renderExams();
+}
+function removeExam(index) { examsData.splice(index, 1); renderExams(); }
+function renderExams() {
+  const list = document.getElementById('examsList');
+  list.innerHTML = '';
+  if (examsData.length === 0) { list.innerHTML = `<div class="empty">${dict[currentLang].noExam}</div>`; return; }
+  examsData.sort((a,b) => a.d.localeCompare(b.d));
+  const now = new Date().toDateString();
+  examsData.forEach((item, i) => {
+    const diff = Math.ceil((new Date(item.d + 'T00:00:00') - new Date(now)) / 86400000);
+    let msg = '';
+    if (diff < 0) msg = dict[currentLang].past;
+    else if (diff === 0) msg = dict[currentLang].today;
+    else msg = dict[currentLang].days(diff);
+    list.innerHTML += `<div class="item"><div><b>${item.s} <span class="badge">${msg}</span></b><small>${item.d}</small></div><button class="btn del" onclick="removeExam(${i})">×</button></div>`;
+  });
+}
+
+/* ---------- آزمون آنلاین ---------- */
+function showQuizBuilder() {
+  document.getElementById('quiz-main-area').style.display = 'none';
+  document.getElementById('quiz-builder-area').style.display = 'block';
+  document.getElementById('quizTitleInput').value = '';
+  currentQuizBuilderQuestions = [];
+  document.getElementById('questionsContainer').innerHTML = '';
+  document.getElementById('quiz-taking-area').style.display = 'none';
+  document.getElementById('quiz-result-area').style.display = 'none';
+}
+function cancelQuizBuilder() {
+  document.getElementById('quiz-builder-area').style.display = 'none';
+  document.getElementById('quiz-main-area').style.display = 'block';
+}
+function addQuestionToBuilder(type) {
+  const qIndex = currentQuizBuilderQuestions.length;
+  currentQuizBuilderQuestions.push({
+    id: 'q' + Date.now() + qIndex, type: type, question: '',
+    options: type === 'mcq' ? ['', '', '', ''] : [], correct: type === 'mcq' ? 0 : ''
+  });
+  const container = document.getElementById('questionsContainer');
+  const qDiv = document.createElement('div');
+  qDiv.style.cssText = 'background:#fff; border:1px solid #eee; border-radius:10px; padding:15px; margin-top:15px;';
+  qDiv.id = 'builder-q-' + qIndex;
+  let html = `<div style="display:flex; justify-content:space-between; margin-bottom:10px;"><strong>سوال ${qIndex + 1} (${type === 'mcq' ? 'چهارگزینه‌ای' : 'تشریحی'})</strong><button type="button" class="btn del" style="padding:2px 8px;" onclick="removeQuestionFromBuilder(${qIndex})">×</button></div>`;
+  html += `<div class="field"><label>متن سوال</label><input type="text" id="q-text-${qIndex}" oninput="updateBuilderQuestion(${qIndex}, 'question', this.value)" placeholder="متن سوال را بنویسید..."></div>`;
+  if (type === 'mcq') {
+    html += `<div class="field"><label>گزینه‌ها (گزینه صحیح را انتخاب کنید)</label>`;
+    for (let i = 0; i < 4; i++) {
+      html += `<div style="display:flex; align-items:center; gap:10px; margin-bottom:5px;"><input type="radio" name="correct-${qIndex}" value="${i}" onchange="updateBuilderQuestion(${qIndex}, 'correct', ${i})" ${i === 0 ? 'checked' : ''}><input type="text" id="q-opt-${qIndex}-${i}" oninput="updateBuilderQuestion(${qIndex}, 'option', this.value, ${i})" placeholder="گزینه ${i+1}" style="flex:1;"></div>`;
+    }
+    html += `</div>`;
+  } else {
+    html += `<div class="field"><label>کلید جواب (برای تصحیح خودکار)</label><input type="text" id="q-ans-${qIndex}" oninput="updateBuilderQuestion(${qIndex}, 'correct', this.value)" placeholder="جواب صحیح..."></div>`;
+  }
+  qDiv.innerHTML = html;
+  container.appendChild(qDiv);
+}
+function updateBuilderQuestion(qIndex, field, value, optionIndex = null) {
+  if (field === 'option') { currentQuizBuilderQuestions[qIndex].options[optionIndex] = value; }
+  else { currentQuizBuilderQuestions[qIndex][field] = value; }
+}
+function removeQuestionFromBuilder(qIndex) {
+  currentQuizBuilderQuestions.splice(qIndex, 1);
+  document.getElementById('questionsContainer').innerHTML = '';
+  const temp = [...currentQuizBuilderQuestions];
+  currentQuizBuilderQuestions = [];
+  temp.forEach(q => addQuestionToBuilder(q.type));
+}
+function saveQuiz() {
+  const title = document.getElementById('quizTitleInput').value.trim();
+  if (!title) { alert('عنوان آزمون را وارد کنید.'); return; }
+  if (currentQuizBuilderQuestions.length === 0) { alert('حداقل یک سوال اضافه کنید.'); return; }
+  for (let q of currentQuizBuilderQuestions) { if (!q.question) { alert('متن همه سوالات را وارد کنید.'); return; } }
+  quizzesData.push({ id: 'quiz_' + Date.now(), title: title, questions: JSON.parse(JSON.stringify(currentQuizBuilderQuestions)), timeLimit: 0 });
+  document.getElementById('quiz-builder-area').style.display = 'none';
+  document.getElementById('quiz-main-area').style.display = 'block';
+  renderQuizzes();
+}
+function renderQuizzes() {
+  const list = document.getElementById('quizzesList');
+  list.innerHTML = '';
+  if (quizzesData.length === 0) { list.innerHTML = `<div class="empty">هنوز آزمونی نساخته‌ای. یکی بساز!</div>`; return; }
+  quizzesData.forEach((quiz, i) => {
+    list.innerHTML += `<div class="item" style="background:#fbfcff; border:1px solid #eef2ff; border-radius:10px; padding:15px; margin-bottom:10px;"><div><b>${quiz.title}</b><small>${quiz.questions.length} سوال</small></div><button class="btn" style="padding:5px 15px;" onclick="startQuiz('${quiz.id}')">شروع آزمون</button></div>`;
+  });
+}
+function startQuiz(quizId) {
+  const quiz = quizzesData.find(q => q.id === quizId);
+  if (!quiz) return;
+  currentQuizTaking = quiz; currentQuestionIndex = 0; currentQuizAnswers = []; quizTimeRemaining = quiz.questions.length * 60;
+  document.getElementById('quiz-main-area').style.display = 'none';
+  document.getElementById('quiz-builder-area').style.display = 'none';
+  document.getElementById('quiz-result-area').style.display = 'none';
+  document.getElementById('quiz-taking-area').style.display = 'block';
+  if (quizTimerInterval) clearInterval(quizTimerInterval);
+  updateQuizTimerDisplay();
+  quizTimerInterval = setInterval(() => {
+    quizTimeRemaining--;
+    updateQuizTimerDisplay();
+    if (quizTimeRemaining <= 0) { clearInterval(quizTimerInterval); finishQuiz(); }
+  }, 1000);
+  showQuizQuestion();
+}
+function updateQuizTimerDisplay() {
+  const m = Math.floor(quizTimeRemaining / 60); const s = quizTimeRemaining % 60;
+  document.getElementById('quizTimerDisplay').innerText = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function showQuizQuestion() {
+  const q = currentQuizTaking.questions[currentQuestionIndex];
+  const container = document.getElementById('quizQuestionContainer');
+  document.getElementById('quizProgressDisplay').innerText = `${currentQuestionIndex + 1} از ${currentQuizTaking.questions.length}`;
+  let html = `<div style="background:#fff; border:1px solid #eee; border-radius:10px; padding:15px;"><p style="font-size:16px; font-weight:bold; margin-bottom:15px;">${q.question}</p>`;
+  if (q.type === 'mcq') {
+    html += `<div style="display:flex; flex-direction:column; gap:10px;">`;
+    q.options.forEach((opt, i) => {
+      html += `<label style="display:flex; align-items:center; gap:10px; padding:10px; border:1px solid #eee; border-radius:8px; cursor:pointer;"><input type="radio" name="quiz-option" value="${i}" onchange="setQuizAnswer(${i})"><span>${opt}</span></label>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<textarea id="quiz-desc-input" style="width:100%; height:80px; border:1px solid #ddd; border-radius:8px; padding:10px;" placeholder="جواب خود را بنویسید..." oninput="setQuizAnswer(this.value)"></textarea>`;
+  }
+  html += `</div>`;
+  container.innerHTML = html;
+  const prevAns = currentQuizAnswers[currentQuestionIndex];
+  if (prevAns !== undefined && prevAns !== null) {
+    if (q.type === 'mcq') { const radio = document.querySelector(`input[name="quiz-option"][value="${prevAns}"]`); if (radio) radio.checked = true; }
+    else { const textarea = document.getElementById('quiz-desc-input'); if (textarea) textarea.value = prevAns; }
+  }
+}
+function setQuizAnswer(val) { currentQuizAnswers[currentQuestionIndex] = val; }
+function submitAnswerAndNext() {
+  if (currentQuizAnswers[currentQuestionIndex] === undefined) currentQuizAnswers[currentQuestionIndex] = null;
+  if (currentQuestionIndex < currentQuizTaking.questions.length - 1) { currentQuestionIndex++; showQuizQuestion(); }
+  else { finishQuiz(); }
+}
+function finishQuiz() {
+  clearInterval(quizTimerInterval);
+  let correctCount = 0; let detailsHtml = '';
+  currentQuizTaking.questions.forEach((q, i) => {
+    const userAns = currentQuizAnswers[i]; let isCorrect = false;
+    if (q.type === 'mcq') { isCorrect = (String(userAns) === String(q.correct)); }
+    else { isCorrect = (userAns && String(userAns).trim().toLowerCase() === String(q.correct).trim().toLowerCase()); }
+    if (isCorrect) correctCount++;
+    let qStatus = isCorrect ? '✅' : '❌';
+    detailsHtml += `<div style="margin-bottom:10px; padding:10px; background:${isCorrect ? '#e9f8f2' : '#ffebeb'}; border-radius:8px;"><div style="font-size:13px; font-weight:bold;">${qStatus} سوال ${i+1}</div><div style="font-size:12px; color:#555;">جواب شما: ${userAns === null || userAns === undefined ? 'بی‌جواب' : userAns} | جواب صحیح: ${q.correct}</div></div>`;
+  });
+  const total = currentQuizTaking.questions.length;
+  const score = Math.round((correctCount / total) * 20);
+  document.getElementById('quiz-taking-area').style.display = 'none';
+  document.getElementById('quiz-result-area').style.display = 'block';
+  document.getElementById('finalScore').innerText = `${score} از ۲۰`;
+  document.getElementById('resultMessage').innerText = `تو ${correctCount} سوال از ${total} سوال رو درست جواب دادی!`;
+  document.getElementById('resultDetails').innerHTML = detailsHtml;
+}
+function closeQuizResult() {
+  document.getElementById('quiz-result-area').style.display = 'none';
+  document.getElementById('quiz-main-area').style.display = 'block';
+  currentQuizTaking = null;
+}
+
+/* ---------- فلش‌کارت ---------- */
+function addFlashcard() {
+  const q = document.getElementById('fcQ').value.trim(); const a = document.getElementById('fcA').value.trim();
+  if (!q || !a) { alert(dict[currentLang].aFc); return; }
+  flashcardsData.push({ q, a });
+  document.getElementById('fcQ').value = ''; document.getElementById('fcA').value = '';
+  renderFlashcards();
+}
+function removeFlashcard(index) { flashcardsData.splice(index, 1); renderFlashcards(); }
+function renderFlashcards() {
+  const list = document.getElementById('fcList'); list.innerHTML = '';
+  if (flashcardsData.length === 0) { list.innerHTML = `<div class="empty">${dict[currentLang].noFc}</div>`; document.getElementById('fcStartBtn').style.display = 'none'; return; }
+  flashcardsData.forEach((item, i) => {
+    list.innerHTML += `<div class="item"><div><b>${item.q}</b><small>${item.a}</small></div><button class="btn del" onclick="removeFlashcard(${i})">×</button></div>`;
+  });
+  document.getElementById('fcStartBtn').style.display = 'block';
+}
+let reviewCards = [];
+function startReview() {
+  if (flashcardsData.length === 0) return;
+  reviewCards = [...flashcardsData]; currentCardIndex = 0; isReviewing = true;
+  document.getElementById('fc-add-area').style.display = 'none';
+  document.getElementById('fc-review-area').style.display = 'block';
+  showCard();
+}
+function showCard() {
+  if (reviewCards.length === 0) return;
+  const card = reviewCards[currentCardIndex];
+  document.getElementById('fc-q').innerText = card.q;
+  document.getElementById('fc-a').innerText = card.a;
+  document.getElementById('fc-card').classList.remove('flipped');
+  document.getElementById('fc-counter').innerText = dict[currentLang].counter(currentCardIndex, reviewCards.length);
+}
+function flipCard() { document.getElementById('fc-card').classList.toggle('flipped'); }
+function nextCard() {
+  if (currentCardIndex < reviewCards.length - 1) { currentCardIndex++; showCard(); }
+  else { alert(currentLang === 'fa' ? 'به پایان کارت‌ها رسیدی! 🎉' : 'You reached the end! 🎉'); }
+}
+function prevCard() { if (currentCardIndex > 0) { currentCardIndex--; showCard(); } }
+function stopReview() {
+  isReviewing = false;
+  document.getElementById('fc-add-area').style.display = 'block';
+  document.getElementById('fc-review-area').style.display = 'none';
+  renderFlashcards();
+}
+
+/* ---------- ماشین‌حساب ---------- */
+let calcExpression = '';
+function calcInput(val) {
+  if (['+', '-', '*', '/'].includes(val)) {
+    if (calcExpression === '') return;
+    const lastChar = calcExpression.slice(-1);
+    if (['+', '-', '*', '/'].includes(lastChar)) calcExpression = calcExpression.slice(0, -1);
+  }
+  if (val === '.') {
+    const parts = calcExpression.split(/[\+\-\*\/]/);
+    const lastNum = parts[parts.length - 1];
+    if (lastNum.includes('.')) return;
+    if (calcExpression === '') calcExpression = '0';
+  }
+  calcExpression += val; updateCalcDisplay();
+}
+function calcClear() { calcExpression = ''; updateCalcDisplay(); }
+function calcBackspace() { calcExpression = calcExpression.slice(0, -1); updateCalcDisplay(); }
+function calcEqual() {
+  try {
+    if (calcExpression === '') return;
+    const safe = calcExpression.replace(/[^0-9+\-*\/.]/g, '');
+    if (!safe) return;
+    const result = eval(safe);
+    calcExpression = String(result); updateCalcDisplay();
+  } catch (e) { calcExpression = ''; updateCalcDisplay(); alert(currentLang === 'fa' ? 'عبارت نامعتبر است.' : 'Invalid expression.'); }
+}
+function updateCalcDisplay() { const display = document.getElementById('calcDisplay'); display.innerText = calcExpression === '' ? '0' : calcExpression; }
+
+// تنظیم تاریخ پیش‌فرض
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+document.getElementById('examDate').min = localToday;
+
+// رندر اولیه
+renderGrades();
+renderChart();
+renderLogs();
+renderClasses();
+renderExams();
+renderFlashcards();
+renderTasks();
+renderNotes();
+renderQuizzes();
+updateTimerDisplay();
+</script>
+</body></html>
